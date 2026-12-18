@@ -1,0 +1,128 @@
+% Compile with lualatex or xelatex (metropolis uses fontspec):  latexmk -lualatex main.tex
+\documentclass[aspectratio=169]{beamer}
+\usetheme{metropolis}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\graphicspath{{generated/}{figures/}}
+
+\title{Flow around a circular cylinder at transcritical Reynolds number}
+\subtitle{RANS/URANS simulation in OpenFOAM, compared with Schewe (1983)}
+\author{Your Name}
+\institute{Course name, University}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Motivation and reference experiment}
+\begin{frame}{Schewe (1983): Reynolds-number effects on a cylinder}
+  \begin{itemize}
+    \item $\mathrm{Re}$ range, regimes (subcritical $\to$ transcritical)
+    \item Quantities measured: $C_d$, St, separation angle
+    \item Our target case: $U = \SI{38}{m/s}$, $D = \SI{0.06}{m}$, $\mathrm{Re} \approx 7.1\times10^{6}$
+  \end{itemize}
+\end{frame}
+
+\section{Numerical setup}
+\begin{frame}{Domain and boundary conditions}
+  % \includegraphics[width=\textwidth]{figures/domain.pdf}
+  \begin{itemize}
+    \item Domain $1.0 \times 0.6\,\si{m}$, 2D, patches: cylinder, up/down, left/right
+    \item Inlet turbulence: $k$, $\varepsilon$ from intensity
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solver and numerics}
+  \begin{itemize}
+    \item \texttt{pimpleFoam}, backward in time, $\Delta t$, Co
+    \item Schemes: linearUpwind ($U$), upwind ($k,\varepsilon,\omega$)
+    \item Averaging window, discarded transient
+  \end{itemize}
+\end{frame}
+
+\section{Meshes}
+\begin{frame}{Block-structured O-grid meshes}
+  % \includegraphics[width=.48\textwidth]{figures/mesh_overview.png}
+  % \includegraphics[width=.48\textwidth]{figures/mesh_zoom.png}
+  Wall-function meshes (30k--52k) vs.\ wall-resolved meshes (48k--138k)
+\end{frame}
+
+\section{Turbulence models}
+\begin{frame}{Models compared}
+  \begin{itemize}
+    \item Realizable $k$-$\varepsilon$ with wall functions
+    \item $k$-$\omega$ SST, wall-resolved ($y^+\lesssim 1$--3)
+    \item $k$-$\omega$ SST-LM / other variants
+  \end{itemize}
+\end{frame}
+
+\section{Results}
+\begin{frame}[fragile]{Summary of all runs}
+  \centering
+  \scriptsize
+  \input{generated/table_summary.tex}
+\end{frame}
+
+\begin{frame}{Mesh sensitivity}
+  \centering
+  \includegraphics[width=.9\textwidth]{mesh_sensitivity.pdf}
+\end{frame}
+
+\begin{frame}{Lift history}
+  \centering
+  \includegraphics[width=.9\textwidth]{cl_overlay.pdf}
+\end{frame}
+
+\begin{frame}{Flow field}
+  % \includegraphics[width=.48\textwidth]{figures/ke_U.png}
+  % \includegraphics[width=.48\textwidth]{figures/sst_U.png}
+\end{frame}
+
+\begin{frame}{Wall quantities}
+  % $y^+(\theta)$, $c_p(\theta)$, separation angle vs.\ Schewe
+\end{frame}
+
+\section{Discussion}
+\begin{frame}{Why do the models and meshes disagree?}
+  \begin{itemize}
+    \item Wall functions vs.\ resolved boundary layer
+    \item Laminar-turbulent transition not captured by fully turbulent models
+    \item 2D vs.\ 3D shedding
+  \end{itemize}
+\end{frame}
+
+\section{Conclusions}
+\begin{frame}{Conclusions and outlook}
+  \begin{itemize}
+    \item Best agreement with experiment: \dots
+    \item Next steps: 3D, DDES/LES
+  \end{itemize}
+\end{frame}
+
+\appendix
+\begin{frame}[standout]{Backup}
+\end{frame}
+
+\end{document}
+
+% ------------------------------------------------------------------
+% case.yaml  (put one in every case folder, then run extract_metrics.py)
+%
+%   D: 0.06
+%   U: 38.0
+%   mesh: 52k            # key into meshes/
+%   n_cells: 52000
+%   model: realizableKE  # realizableKE | kOmegaSST | kOmegaSSTLM
+%   wall: wallFunction   # wallFunction | resolved
+%   dt: 5.0e-6
+%   t_start: 0.3         # discard transient before this time
+%   t_end: null          # null = end of run
+%   yplus_patch: cylinder
+%   notes: ""
+% ------------------------------------------------------------------

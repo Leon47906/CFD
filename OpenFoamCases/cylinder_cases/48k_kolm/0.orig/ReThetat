@@ -1,0 +1,21 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      ReThetat;
+}
+
+dimensions      [0 0 0 0 0 0 0];
+internalField   uniform 928;
+
+boundaryField
+{
+    left      { type fixedValue;   value uniform 928; }
+    right     { type zeroGradient; }
+    up        { type zeroGradient; }
+    down      { type zeroGradient; }
+    cylinder  { type zeroGradient; }
+    front     { type empty; }
+    back      { type empty; }
+}

@@ -1,0 +1,36 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      changeDictionaryDict;
+}
+
+boundary
+{
+    front
+    {
+        type            empty;
+        physicalType    empty;
+    }
+    back
+    {
+        type            empty;
+        physicalType    empty;
+    }
+    cylinder
+    {
+        type            wall;
+        physicalType    wall;
+    }
+    up
+    {
+        type            wall;
+        physicalType    wall;
+    }
+    down
+    {
+        type            wall;
+        physicalType    wall;
+    }
+}

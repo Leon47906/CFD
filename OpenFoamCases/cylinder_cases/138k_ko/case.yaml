@@ -1,0 +1,11 @@
+D: 0.06
+U: 38.0
+mesh: 138k            # key into meshes/
+n_cells: 138167
+model: kOmegaSST  # realizableKE | kOmegaSST | kOmegaSSTLM
+wall: resolved   # wallFunction | resolved
+dt: 7.5e-7
+t_start: 0.0         # discard transient before this time
+t_end: null          # null = end of run
+yplus_patch: cylinder
+notes: ""

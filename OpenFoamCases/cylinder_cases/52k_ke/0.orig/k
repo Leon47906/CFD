@@ -1,0 +1,66 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+// Inlet velocity of 38 m/s and turbulence intensity of 0.4% at the cylinder
+
+internalField   uniform 0.038;
+
+boundaryField
+{
+    left
+    {
+        type    fixedValue;
+        value   uniform 0.038;
+    }
+
+    right
+    {
+        type    zeroGradient;
+    }
+
+    cylinder
+    {
+        type            kqRWallFunction;
+        value           uniform 0.038;
+    }
+
+    down
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0348;
+    }
+
+    up
+    {
+        type            kqRWallFunction;
+        value           uniform 0.0348;
+    }
+
+    front
+    {
+        type            empty;
+    }
+    
+    back
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

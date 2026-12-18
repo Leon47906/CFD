@@ -1,0 +1,106 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+      solver                 GAMG;         
+      tolerance              1e-4;         
+      relTol                 0.0;          
+      smoother               GaussSeidel;  
+      nPreSweeps             0;            
+      nPostSweeps            2;            
+      cacheAgglomeration     on;           
+      agglomerator           faceAreaPair; 
+      nCellsInCoarsestLevel  100;         
+      mergeLevels            1;            
+    }
+    pFinal
+    {
+      $p;
+      tolerance 1e-6;
+      relTol  0;
+    }
+    U
+    {
+        solver          PBiCG;
+        preconditioner  DILU;
+        tolerance       1e-8;
+        relTol          0.1;
+    }
+
+    UFinal
+    {
+        $U;
+        relTol          0;
+    }
+
+    epsilon
+    {
+        solver          PBiCG;
+        preconditioner  DILU;
+        tolerance       1e-10;
+        relTol          0.1;
+    }
+
+    epsilonFinal
+    {
+        $epsilon;
+        relTol      0;
+    }
+
+    
+    k
+    {
+        solver          PBiCG;
+        preconditioner  DILU;
+        tolerance       1e-10;
+        relTol          0.1;
+    }
+
+    kFinal
+    {
+        $k;
+        relTol    0;
+    }
+}
+
+PIMPLE
+{
+    momentumPredictor           yes;
+    nOuterCorrectors            2;
+    nCorrectors                 2;
+    nNonOrthogonalCorrectors    2;
+}
+
+potentialFlow
+{
+    nNonOrthogonalCorrectors 3;
+}
+solvers
+{
+    Phi
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-6;
+        relTol          0.01;
+    }
+}
+
+
+// ************************************************************************* //
