@@ -4,8 +4,8 @@ mesh: 81k            # key into meshes/
 n_cells: 81432
 model: kOmegaSSTLM  # realizableKE | kOmegaSST | kOmegaSSTLM
 wall: resolved   # wallFunction | resolved
-dt: 1e-6
-t_start: 0.04         # discard transient before this time
+dt: 2e-6
+t_start: 0.0         # discard transient before this time
 t_end: null          # null = end of run
 yplus_patch: cylinder
 notes: ""
