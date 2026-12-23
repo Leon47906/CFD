@@ -16,14 +16,14 @@ FoamFile
 
 dimensions      [0 2 -3 0 0 0 0];
 
-internalField   uniform 0.252;
+internalField   uniform 0.025240633109767225;
 
 boundaryField
 {
     left
     {
         type    fixedValue;
-        value   uniform 0.252;
+        value   uniform 0.025240633109767225;
     }
     right
     {
@@ -32,17 +32,17 @@ boundaryField
     cylinder
     {
         type            epsilonWallFunction;
-        value           uniform 0.252;
+        value           uniform 0.025240633109767225;
     }
     down
     {
         type            epsilonWallFunction ;
-        value           uniform 0.252;
+        value           uniform 0.025240633109767225;
     }
     up
     {
         type            epsilonWallFunction ;
-        value           uniform 0.252;
+        value           uniform 0.025240633109767225;
     }
     front
     {

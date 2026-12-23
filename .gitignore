@@ -6,7 +6,7 @@ postProcessing
 processor*
 log*
 python_files
-constant
+polyMesh
 *.foam
 *.aux
 *.fdb_latexmk
@@ -22,4 +22,4 @@ blockMeshDict
 generated/
 summary.csv
 table_summary.tex
-
+.DS_Store

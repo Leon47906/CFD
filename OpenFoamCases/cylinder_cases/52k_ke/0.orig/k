@@ -18,14 +18,14 @@ dimensions      [0 2 -2 0 0 0 0];
 
 // Inlet velocity of 38 m/s and turbulence intensity of 0.4% at the cylinder
 
-internalField   uniform 0.038;
+internalField   uniform 0.034656;
 
 boundaryField
 {
     left
     {
         type    fixedValue;
-        value   uniform 0.038;
+        value   uniform 0.034656;
     }
 
     right
@@ -36,7 +36,7 @@ boundaryField
     cylinder
     {
         type            kqRWallFunction;
-        value           uniform 0.038;
+        value           uniform 0.034656;
     }
 
     down
