@@ -6,9 +6,11 @@
 \usepackage{siunitx}
 \usepackage{amsmath}
 \graphicspath{{generated/}{figures/}}
+\newcommand{\todo}[1]{\textcolor{orange}{[#1]}}
+\newcommand{\tbd}{\textcolor{orange}{--}}
 
 \title{Flow around a circular cylinder at transcritical Reynolds number}
-\subtitle{RANS/URANS simulation in OpenFOAM, compared with Schewe (1983)}
+\subtitle{2D URANS in OpenFOAM, AVL FIRE M and ANSYS Fluent, compared with Schewe (1983)}
 \author{Your Name}
 \institute{Course name, University}
 \date{\today}
@@ -46,11 +48,33 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{Three solvers, one test matrix}
+  \centering\small
+  \begin{tabular}{llll}
+    \toprule
+    & OpenFOAM & AVL FIRE M & ANSYS Fluent \\
+    \midrule
+    Run by & \todo{name} & \todo{name} & \todo{name} \\
+    Algorithm & PIMPLE & \tbd & \tbd \\
+    Time scheme, $\Delta t$ & backward, \todo{$\Delta t$} & \tbd & \tbd \\
+    Convection $U$ & linearUpwind & \tbd & \tbd \\
+    Convection turb. & upwind & \tbd & \tbd \\
+    Wall treatment & \multicolumn{3}{l}{wall functions ($k$-$\varepsilon$), resolved (SST, SST-LM)} \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  Common to all: meshes, $U$, $D$, $\nu \approx \SI{3.2e-7}{m^2/s}$, inlet turbulence, averaging definition
+\end{frame}
+
 \section{Meshes}
 \begin{frame}{Block-structured O-grid meshes}
   % \includegraphics[width=.48\textwidth]{figures/mesh_overview.png}
   % \includegraphics[width=.48\textwidth]{figures/mesh_zoom.png}
-  Wall-function meshes (30k--52k) vs.\ wall-resolved meshes (48k--138k)
+  \begin{itemize}
+    \item Wall-function meshes ($k$-$\varepsilon$): 30k, 52k, 89k cells
+    \item Wall-resolved meshes (SST, SST-LM): 48k, 81k, 138k cells (LM up to 81k)
+  \end{itemize}
 \end{frame}
 
 \section{Turbulence models}
@@ -63,20 +87,51 @@
 \end{frame}
 
 \section{Results}
-\begin{frame}[fragile]{Summary of all runs}
+\begin{frame}[fragile]{OpenFOAM: all runs}
   \centering
   \scriptsize
   \input{generated/table_summary.tex}
 \end{frame}
 
-\begin{frame}{Mesh sensitivity}
+\begin{frame}{OpenFOAM: mesh sensitivity}
   \centering
   \includegraphics[width=.9\textwidth]{mesh_sensitivity.pdf}
 \end{frame}
 
-\begin{frame}{Lift history}
+\begin{frame}{OpenFOAM: lift history}
   \centering
   \includegraphics[width=.9\textwidth]{cl_overlay.pdf}
+\end{frame}
+
+\begin{frame}{Code-to-code comparison}
+  \centering\scriptsize
+  \begin{tabular}{llcccccc}
+    \toprule
+    & & \multicolumn{3}{c}{$\bar C_d$} & \multicolumn{3}{c}{St} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Model & Cells & OF & FIRE M & Fluent & OF & FIRE M & Fluent \\
+    \midrule
+    $k$-$\varepsilon$ & 30k & 0.377 & \tbd & \tbd & 0.414 & \tbd & \tbd \\
+     & 52k & 0.381 & \tbd & \tbd & 0.399 & \tbd & \tbd \\
+     & 89k & 0.381 & \tbd & \tbd & 0.394 & \tbd & \tbd \\
+    \midrule
+    SST & 48k & 0.373 & \tbd & \tbd & 0.357 & \tbd & \tbd \\
+     & 81k & 0.392 & \tbd & \tbd & 0.359 & \tbd & \tbd \\
+     & 138k & 0.398 & \tbd & \tbd & 0.353 & \tbd & \tbd \\
+    \midrule
+    SST-LM & 48k & 0.392 & \tbd & \tbd & 0.355 & \tbd & \tbd \\
+     & 81k & 0.390 & \tbd & \tbd & 0.350 & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  Schewe: $\bar C_d \approx 0.52$, St $= 0.29$
+\end{frame}
+
+\begin{frame}{AVL FIRE M and ANSYS Fluent: histories}
+  % \includegraphics[width=.48\textwidth]{figures/cl_firem.pdf}
+  % \includegraphics[width=.48\textwidth]{figures/cl_fluent.pdf}
+  \todo{$C_l(t)$ plots from both codes, same axes and time window as OpenFOAM}
 \end{frame}
 
 \begin{frame}{Flow field}
@@ -89,19 +144,79 @@
 \end{frame}
 
 \section{Discussion}
-\begin{frame}{Why do the models and meshes disagree?}
+\begin{frame}{Mesh sensitivity (OpenFOAM)}
+  \centering\small
+  \begin{tabular}{llccc}
+    \toprule
+    Model & Refinement & $\Delta \bar C_d$ & $\Delta C_l'$ & $\Delta$St \\
+    \midrule
+    $k$-$\varepsilon$ & 52k $\to$ 89k & $-0.1\,\%$ & $-2\,\%$ & $-1.3\,\%$ \\
+    SST & 81k $\to$ 138k & $+1.5\,\%$ & $+18\,\%$ & $-1.7\,\%$ \\
+    SST-LM & 48k $\to$ 81k & $-0.3\,\%$ & $+13\,\%$ & $-1.4\,\%$ \\
+    \bottomrule
+  \end{tabular}
   \begin{itemize}
-    \item Wall functions vs.\ resolved boundary layer
-    \item Laminar-turbulent transition not captured by fully turbulent models
-    \item 2D vs.\ 3D shedding
+    \item $k$-$\varepsilon$: all three quantities nearly mesh independent from 52k
+    \item SST: $\bar C_d$ and St settle, $C_l'$ is \alert{not yet converged}
+    \item SST-LM: only two meshes, too few to show convergence
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Model choice}
+  \begin{itemize}
+    \item St: SST / SST-LM (0.35--0.36) closer to experiment than $k$-$\varepsilon$ (0.39--0.41)
+    \item $\bar C_d$: all models within 0.37--0.40 on all meshes, so drag does not discriminate
+    \item $k$-$\varepsilon$: mesh independent on fewer cells, lower cost
+    \item SST-LM: little change vs.\ SST (81k: $\bar C_d$ 0.390 vs.\ 0.392, St 0.350 vs.\ 0.359)
+    \item Caveat: model and wall treatment change together; $y^+$ range: \todo{add per run}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Agreement with Schewe (1983)}
+  \centering\small
+  \begin{tabular}{lccc}
+    \toprule
+    & $\bar C_d$ & $C_l'$ & St \\
+    \midrule
+    Experiment, $\mathrm{Re}=7.1\times10^6$ & $\approx 0.52$ & \todo{from paper} & 0.29 \\
+    OpenFOAM, all runs & 0.37--0.40 & 0.07--0.11 & 0.35--0.41 \\
+    Deviation & $-23$ to $-28\,\%$ & \tbd & $+21$ to $+43\,\%$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item All runs: drag too low, shedding frequency too high
+    \item Mesh refinement does not close the gap
+    \item Likely candidates (not yet tested): separation too late (narrow wake), 2D assumption, turbulence modelling near separation
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{2D simulation vs.\ spanwise-integrated measurement}
+  Experiment: force on the whole span ($L/D = 10$)
+  \[ C_l(t) = \frac{1}{L}\int_0^L c_l(z,t)\,\mathrm{d}z \]
+  \begin{itemize}
+    \item 2D imposes perfectly correlated shedding: $c_l(z,t) = c_l(t)$
+    \item In 3D, phase differences along $z$ partly cancel, so integrated $C_l'$ is expected to drop
+    \item 3D vortex structures can also change $\bar C_d$ and St, not captured by averaging in 2D
+    \item Test: 3D with $L = 10D$, DDES (URANS may stay nearly 2D)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Differences between the codes}
+  \begin{itemize}
+    \item Largest spread in $\bar C_d$ / St at equal mesh and model: \todo{values}
+    \item Code spread vs.\ model spread vs.\ distance to experiment: \todo{which dominates?}
+    \item Check first: model variant and constants, wall functions, schemes, $\Delta t$
   \end{itemize}
 \end{frame}
 
 \section{Conclusions}
 \begin{frame}{Conclusions and outlook}
   \begin{itemize}
-    \item Best agreement with experiment: \dots
-    \item Next steps: 3D, DDES/LES
+    \item OpenFOAM, closest St: SST-LM 81k (0.350, $+21\,\%$)
+    \item OpenFOAM, closest $\bar C_d$: SST 138k (0.398, $-23\,\%$)
+    \item Gap to experiment is larger than the change from mesh refinement
+    \item Across codes: \todo{agree / disagree}
+    \item Next steps: finer SST mesh for $C_l'$, then 3D DDES/LES
   \end{itemize}
 \end{frame}
 

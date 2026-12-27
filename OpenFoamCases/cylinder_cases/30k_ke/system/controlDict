@@ -18,13 +18,13 @@ application     pimpleFoam;
 
 startFrom       latestTime;
 
-startTime       1.220006125457688;
+startTime       0;
 
 stopAt          endTime;
 
-endTime         0.3;
+endTime         0.05;
 
-deltaT          4e-6;
+deltaT          1e-6;
 
 writeControl    runTime;
 

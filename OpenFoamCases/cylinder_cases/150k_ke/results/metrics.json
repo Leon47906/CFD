@@ -1,0 +1,29 @@
+{
+  "case": "150k_ke",
+  "t_last": 0.05,
+  "window": [
+    0.0001,
+    0.05
+  ],
+  "n_samples": 500,
+  "Cd_mean": 0.38025432457399994,
+  "Cd_std": 0.0037893945087523018,
+  "Cl_mean": -0.0022254444697239997,
+  "Cl_rms": 0.0839361963004585,
+  "Cl_amp": 0.119267661385,
+  "St": 0.4105263157894737,
+  "n_periods": 12.974,
+  "meta": {
+    "D": 0.06,
+    "U": 38.0,
+    "mesh": "150k",
+    "n_cells": 149720,
+    "model": "realizableKE",
+    "wall": "wallFunction",
+    "dt": 1e-06,
+    "t_start": 0.0,
+    "t_end": null,
+    "yplus_patch": "cylinder",
+    "notes": ""
+  }
+}

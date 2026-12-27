@@ -1,7 +1,7 @@
  /*--------------------------------*- C++ -*----------------------------------*\
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
-|  \\    /   O peration     | Version:  v2606                                 |
+|  \\    /   O peration     | Version:  v2512                                 |
 |   \\  /    A nd           | Website:  www.openfoam.com                      |
 |    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
@@ -16,14 +16,14 @@ FoamFile
 
 dimensions      [0 0 -1 0 0 0 0];
 
-internalField   uniform 80.9244;
+internalField   uniform 8.092436490;
 
 boundaryField
 {
     left
     {
         type    fixedValue;
-        value   uniform 80.9244;
+        value   uniform 8.092436490;
     }
     right
     {
@@ -32,17 +32,17 @@ boundaryField
     cylinder
     {
         type            omegaWallFunction;
-        value           uniform 80.9244;
+        value           uniform 8.092436490;
     }
     down
     {
         type            omegaWallFunction ;
-        value           uniform 80.9244;
+        value           uniform 8.092436490;
     }
     up
     {
         type            omegaWallFunction ;
-        value           uniform 80.9244;
+        value           uniform 8.092436490;
     }
     front
     {

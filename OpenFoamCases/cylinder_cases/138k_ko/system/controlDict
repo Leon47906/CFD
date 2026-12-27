@@ -22,13 +22,13 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         0.3;
+endTime         0.1;
 
-deltaT          7.5e-7;
+deltaT          1e-6;
 
 writeControl    adjustableRunTime;
 
-writeInterval   0.001;
+writeInterval   0.005;
 
 purgeWrite      0;
 
@@ -42,7 +42,7 @@ timeFormat      general;
 
 adjustTimeStep    no;
 
-maxCo   0.6;
+maxCo   0.5;
 
 maxDeltaT   3e-6;
 

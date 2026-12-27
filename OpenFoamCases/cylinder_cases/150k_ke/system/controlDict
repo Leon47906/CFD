@@ -18,15 +18,15 @@ application     pimpleFoam;
 
 startFrom       latestTime;
 
-startTime       1.220006125457688;
+startTime       0.0;
 
 stopAt          endTime;
 
-endTime         8.0;
+endTime         0.05;
 
-deltaT          5e-6;
+deltaT          1e-6;
 
-writeControl    runTime;
+writeControl    adjustableRunTime;
 
 writeInterval   0.005;
 
@@ -52,6 +52,23 @@ runTimeModifiable true;
 
 functions
 {
+
+  Co
+{
+    type            CourantNo;
+    libs            (fieldFunctionObjects);
+    executeControl  timeStep;
+    writeControl    writeTime;
+}
+coMinMax
+{
+    type            fieldMinMax;
+    libs            (fieldFunctionObjects);
+    fields          (Co p);
+    mode            magnitude;
+    writeControl    timeStep;
+    writeInterval   1;
+}
     wallShearStress1
     {
         type            wallShearStress;
@@ -166,7 +183,7 @@ functions
         writeControl    timeStep;
         writeInterval   10;
 
-        fields          (k epsilon U);
+        fields          (k omega U);
 
         probeLocations
         (
@@ -181,7 +198,7 @@ functions
     {
         type            fieldMinMax;
         libs            (fieldFunctionObjects);
-        fields          (k epsilon nut);
+        fields          (k omega nut);
         mode            magnitude;
         writeControl    timeStep;
         writeInterval   10;

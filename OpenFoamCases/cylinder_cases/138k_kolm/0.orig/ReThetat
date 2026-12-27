@@ -7,11 +7,11 @@ FoamFile
 }
 
 dimensions      [0 0 0 0 0 0 0];
-internalField   uniform 928;
+internalField   uniform 0;
 
 boundaryField
 {
-    left      { type fixedValue;   value uniform 928; }
+    left      { type fixedValue;   value uniform 14896.152288; }
     right     { type zeroGradient; }
     up        { type zeroGradient; }
     down      { type zeroGradient; }

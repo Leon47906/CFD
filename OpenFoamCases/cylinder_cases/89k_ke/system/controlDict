@@ -24,7 +24,7 @@ stopAt          endTime;
 
 endTime         0.05;
 
-deltaT          2.5e-6;
+deltaT          1e-6;
 
 writeControl    runTime;
 

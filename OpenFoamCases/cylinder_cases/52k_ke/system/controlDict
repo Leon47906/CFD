@@ -22,9 +22,9 @@ startTime       1.220006125457688;
 
 stopAt          endTime;
 
-endTime         8.0;
+endTime         0.05;
 
-deltaT          5e-6;
+deltaT          1e-6;
 
 writeControl    runTime;
 
