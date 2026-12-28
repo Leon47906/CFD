@@ -69,39 +69,49 @@
 
 \section{Meshes}
 \begin{frame}{Block-structured O-grid meshes}
-  % \includegraphics[width=.48\textwidth]{figures/mesh_overview.png}
-  % \includegraphics[width=.48\textwidth]{figures/mesh_zoom.png}
+  \includegraphics[width=.95\textwidth]{figures/150ke_mesh.png}
   \begin{itemize}
-    \item Wall-function meshes ($k$-$\varepsilon$): 30k, 52k, 89k cells
-    \item Wall-resolved meshes (SST, SST-LM): 48k, 81k, 138k cells (LM up to 81k)
+    \item Wall-function meshes ($k$-$\varepsilon$): 30k, 52k, 89k, 150k cells
+    \item Wall-resolved meshes (SST, SST-LM): 48k, 81k, 138k cells
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Block-structured O-grid meshes}
+  \includegraphics[width=.95\textwidth]{figures/150ke_mesh_zoom.png}
+\end{frame}
+
+\begin{frame}{Block-structured O-grid meshes}
+  \includegraphics[width=.95\textwidth]{figures/138ko_mesh.png}
+\end{frame}
+
+\begin{frame}{Block-structured O-grid meshes}
+  \includegraphics[width=.95\textwidth]{figures/138ko_mesh_zoom.png}
 \end{frame}
 
 \section{Turbulence models}
 \begin{frame}{Models compared}
   \begin{itemize}
     \item Realizable $k$-$\varepsilon$ with wall functions
-    \item $k$-$\omega$ SST, wall-resolved ($y^+\lesssim 1$--3)
-    \item $k$-$\omega$ SST-LM / other variants
+    \item $k$-$\omega$ SST/SST-LM, wall-resolved ($y^+\lesssim 1$--3)
   \end{itemize}
 \end{frame}
 
 \section{Results}
-\begin{frame}[fragile]{OpenFOAM: all runs}
-  \centering
-  \scriptsize
-  \input{generated/table_summary.tex}
-\end{frame}
+%\begin{frame}[fragile]{OpenFOAM: all runs}
+%  \centering
+%  \scriptsize
+%  \input{generated/table_summary.tex}
+%\end{frame}
 
 \begin{frame}{OpenFOAM: mesh sensitivity}
   \centering
   \includegraphics[width=.9\textwidth]{mesh_sensitivity.pdf}
 \end{frame}
 
-\begin{frame}{OpenFOAM: lift history}
-  \centering
-  \includegraphics[width=.9\textwidth]{cl_overlay.pdf}
-\end{frame}
+%\begin{frame}{OpenFOAM: lift history}
+%  \centering
+%  \includegraphics[width=.9\textwidth]{cl_overlay.pdf}
+%\end{frame}
 
 \begin{frame}{Code-to-code comparison}
   \centering\scriptsize
@@ -111,16 +121,18 @@
     \cmidrule(lr){3-5}\cmidrule(lr){6-8}
     Model & Cells & OF & FIRE M & Fluent & OF & FIRE M & Fluent \\
     \midrule
-    $k$-$\varepsilon$ & 30k & 0.377 & \tbd & \tbd & 0.414 & \tbd & \tbd \\
-     & 52k & 0.381 & \tbd & \tbd & 0.399 & \tbd & \tbd \\
-     & 89k & 0.381 & \tbd & \tbd & 0.394 & \tbd & \tbd \\
+    $k$-$\varepsilon$ & 30k & 0.376 & \tbd & \tbd & 0.411 & \tbd & \tbd \\
+     & 52k & 0.378 & \tbd & \tbd & 0.411 & \tbd & \tbd \\
+     & 89k & 0.379 & \tbd & \tbd & 0.411 & \tbd & \tbd \\
+     & 150k & 0.380 & \tbd & \tbd & 0.411 & \tbd & \tbd \\
     \midrule
     SST & 48k & 0.373 & \tbd & \tbd & 0.357 & \tbd & \tbd \\
      & 81k & 0.392 & \tbd & \tbd & 0.359 & \tbd & \tbd \\
      & 138k & 0.398 & \tbd & \tbd & 0.353 & \tbd & \tbd \\
     \midrule
-    SST-LM & 48k & 0.392 & \tbd & \tbd & 0.355 & \tbd & \tbd \\
+    SST-LM & 48k & 0.391 & \tbd & \tbd & 0.347 & \tbd & \tbd \\
      & 81k & 0.390 & \tbd & \tbd & 0.350 & \tbd & \tbd \\
+     & 138k & 0.388 & \tbd & \tbd & 0.347 & \tbd & \tbd \\
     \bottomrule
   \end{tabular}
 
@@ -150,15 +162,15 @@
     \toprule
     Model & Refinement & $\Delta \bar C_d$ & $\Delta C_l'$ & $\Delta$St \\
     \midrule
-    $k$-$\varepsilon$ & 52k $\to$ 89k & $-0.1\,\%$ & $-2\,\%$ & $-1.3\,\%$ \\
-    SST & 81k $\to$ 138k & $+1.5\,\%$ & $+18\,\%$ & $-1.7\,\%$ \\
-    SST-LM & 48k $\to$ 81k & $-0.3\,\%$ & $+13\,\%$ & $-1.4\,\%$ \\
+    $k$-$\varepsilon$ & 52k $\to$ 150k & $-0.1\,\%$ & $-2\,\%$  & $-1.3\,\%$ \\
+    SST               & 48k $\to$ 138k & $+1.5\,\%$ & $+18\,\%$ & $-1.7\,\%$ \\
+    SST-LM            & 48k $\to$ 138k & $-0.3\,\%$ & $+13\,\%$ & $-1.4\,\%$ \\
     \bottomrule
   \end{tabular}
   \begin{itemize}
     \item $k$-$\varepsilon$: all three quantities nearly mesh independent from 52k
-    \item SST: $\bar C_d$ and St settle, $C_l'$ is \alert{not yet converged}
-    \item SST-LM: only two meshes, too few to show convergence
+    \item SST: $St$ settles, $\bar C_d$ is affected by the mesh (due to SST's mixing of formulations probably)
+    \item SST-LM: $St$ and $\bar C_d$ converged
   \end{itemize}
 \end{frame}
 

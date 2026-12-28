@@ -5,7 +5,7 @@ n_cells: 52000
 model: realizableKE  # realizableKE | kOmegaSST | kOmegaSSTLM
 wall: wallFunction   # wallFunction | resolved
 dt: 1e-6
-t_start: 0.015         # discard transient before this time
+t_start: 0.0         # discard transient before this time
 t_end: null          # null = end of run
 yplus_patch: cylinder
 notes: ""
