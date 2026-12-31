@@ -1,0 +1,29 @@
+{
+  "case": "81k_kolm",
+  "t_last": 0.05,
+  "window": [
+    0.0001,
+    0.05
+  ],
+  "n_samples": 500,
+  "Cd_mean": 0.39009339966000006,
+  "Cd_std": 0.00214489809259116,
+  "Cl_mean": -0.001877832113432,
+  "Cl_rms": 0.09154544702218131,
+  "Cl_amp": 0.130079090155,
+  "St": 0.34736842105263155,
+  "n_periods": 10.978,
+  "meta": {
+    "D": 0.06,
+    "U": 38.0,
+    "mesh": "81k",
+    "n_cells": 81432,
+    "model": "kOmegaSSTLM",
+    "wall": "resolved",
+    "dt": "1e-6",
+    "t_start": 0.0,
+    "t_end": null,
+    "yplus_patch": "cylinder",
+    "notes": ""
+  }
+}
